@@ -44,7 +44,6 @@ export const Msg = UiSchema.TaggedEnum({
   Axis: { value: Schema.Number },
   Saturation: { value: Schema.Number },
   Sample: { method },
-  Reset: {},
   Compare: {},
   Png: {},
   Video: {},

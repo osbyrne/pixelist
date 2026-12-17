@@ -13,9 +13,6 @@
         <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
         <circle cx="12" cy="12" r="3" />
       </symbol>
-      <symbol id="reset" viewBox="0 0 24 24">
-        <path d="M4 5v6h6M4 11a8 8 0 1 1 2 7" />
-      </symbol>
       <symbol id="size" viewBox="0 0 24 24">
         <path d="M4 4h16v16H4zM4 10h10v10" />
       </symbol>

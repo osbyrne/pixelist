@@ -77,7 +77,6 @@ const App = Html.component({
       Axis: ({ value }) => render({ axis: value }),
       Saturation: ({ value }) => render({ saturation: value }),
       Sample: ({ method }) => render({ method }),
-      Reset: () => render(defaults),
       Compare: () => run("compare", { original: !m.original }),
       Png: () => run("png"),
       Video: () => run("video", { progress: 0, error: "" }),
@@ -290,20 +289,6 @@ const App = Html.component({
                   ),
                 ),
             ),
-            h.button
-              .id("restore")
-              .class(stylex.props(s.row, s.button, s.restore).className)
-              .attrs({
-                title: "Reset settings",
-                "aria-label": "Reset settings",
-              })
-              .on("click", Msg.Reset())
-              .children(
-                icon("reset"),
-                h.span
-                  .class(stylex.props(s.resetText).className)
-                  .children("Reset settings"),
-              ),
           ),
         h.p
           .id("message")
