@@ -26,6 +26,7 @@ export const s = stylex.create({
       '-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif',
     fontSize: 14,
     minHeight: "100dvh",
+    overflow: "clip",
     display: "flex",
     flexDirection: "column",
     backgroundColor: "#f2f2ee",
@@ -81,6 +82,7 @@ export const s = stylex.create({
     borderColor: ink,
   },
   dock: {
+    zIndex: 1,
     width: { default: "calc(100% - 48px)", [phone]: "calc(100% - 20px)" },
     maxWidth: 1160,
     marginInline: "auto",
@@ -142,6 +144,9 @@ export const s = stylex.create({
     display: { default: "block", [tiny]: "none" },
   },
   stage: {
+    touchAction: "none",
+    userSelect: "none",
+    cursor: "grab",
     position: "relative",
     flexGrow: 1,
     minHeight: "min(160px, 30dvh)",

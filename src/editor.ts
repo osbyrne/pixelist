@@ -1,3 +1,4 @@
+import { attachViewport } from "./viewport";
 import { attachGlass } from "./liquid-glass";
 import { Effect, Queue, Stream } from "effect";
 import { Subscription } from "effect/ui";
@@ -35,18 +36,7 @@ function connect(send: (m: Message) => void) {
     frame = 0,
     original = false;
   let encoder: Worker | undefined;
-  function fit() {
-    const scale = Math.min(
-      (stage.clientWidth * 0.94) / canvas.width,
-      (stage.clientHeight * 0.9) / canvas.height,
-    );
-    for (const target of [canvas, video]) {
-      target.style.width = canvas.width * scale + "px";
-      target.style.height = canvas.height * scale + "px";
-    }
-  }
-  const observer = new ResizeObserver(fit);
-  observer.observe(stage);
+  const resetView = attachViewport(stage, canvas, video, signal);
   attachGlass(document.getElementById("dock")!, signal);
   function stop() {
     cancelAnimationFrame(frame);
@@ -66,7 +56,6 @@ function connect(send: (m: Message) => void) {
     video.onplaying = () => {
       canvas.hidden = true;
       video.hidden = false;
-      fit();
       function tick() {
         send(
           Msg.Tick({
@@ -131,7 +120,7 @@ function connect(send: (m: Message) => void) {
       rendered = undefined;
       canvas.width = source.width;
       canvas.height = source.height;
-      fit();
+      resetView();
       worker.postMessage(source);
       send(Msg.Loaded({ name, width: source.width, height: source.height }));
     }).pipe(
@@ -197,7 +186,6 @@ function connect(send: (m: Message) => void) {
   return {
     dispose() {
       events.abort();
-      observer.disconnect();
       worker.terminate();
       encoder?.terminate();
       stop();
