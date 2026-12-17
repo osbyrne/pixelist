@@ -1,7 +1,13 @@
-function pixelWorker(exportVideo) {
-  let source, w, h, cache, key;
+export type Method = "average" | "median";
+export type Settings = { method: Method; sat: number };
+export type Job = Settings & { cols: number; rows: number; id: number };
+export type Frame = { id: number; result: Uint8ClampedArray<ArrayBuffer> };
+export type Render = ReturnType<typeof renderer>;
+
+export function renderer({ width: w, height: h, data: source }: ImageData) {
+  let cache: Uint8ClampedArray, key: string;
   const bins = new Uint32Array(1024);
-  function median(ch, n) {
+  function median(ch: number, n: number) {
     let i = ch * 256,
       sum = 0;
     while ((sum += bins[i]) <= (n - 1) / 2) i++;
@@ -13,7 +19,7 @@ function pixelWorker(exportVideo) {
     }
     return (i + j) / 2 - ch * 256;
   }
-  function sample(cols, rows, method) {
+  function sample(cols: number, rows: number, method: Method) {
     if (cols === w && rows === h) return source;
     const colors = new Uint8ClampedArray(cols * rows * 4);
     for (let y = 0; y < rows; y++) {
@@ -66,7 +72,12 @@ function pixelWorker(exportVideo) {
     }
     return colors;
   }
-  function render(cols, rows, method, sat) {
+  return function render(
+    cols: number,
+    rows: number,
+    method: Method,
+    sat: number,
+  ) {
     const next = [cols, rows, method].join();
     if (key !== next) {
       cache = sample(cols, rows, method);
@@ -95,18 +106,5 @@ function pixelWorker(exportVideo) {
         words.copyWithin(j, start, start + w);
     }
     return result;
-  }
-  self.onmessage = ({ data: { image, cols, rows, method, sat, id } }) => {
-    if (image) {
-      source = image.data;
-      w = image.width;
-      h = image.height;
-      key = null;
-      cache = null;
-      if (exportVideo) exportVideo(render, w, h, method, sat);
-      return;
-    }
-    const result = render(cols, rows, method, sat);
-    self.postMessage({ id, result }, [result.buffer]);
   };
 }

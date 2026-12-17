@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bun server.js",
-    "build": "bun build.js",
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "bun run check && vite build",
     "deploy": "bun run build && alchemy deploy --stage prod --yes"
   },
   "devDependencies": {
@@ -13,6 +14,14 @@
     "@effect/platform-bun": "4.2.1",
     "@effect/platform-node": "4.2.1",
     "alchemy": "2.0.0-beta.88",
-    "effect": "4.2.1"
+    "@stylexjs/unplugin": "0.19.2",
+    "vite": "8.4.4",
+    "typescript": "6.0.3",
+    "@types/bun": "1.4.5"
+  },
+  "dependencies": {
+    "effect": "4.2.1",
+    "@stylexjs/stylex": "0.19.2",
+    "mp4-muxer": "5.2.2"
   }
 }
