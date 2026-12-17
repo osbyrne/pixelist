@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pixelist — Image pixelizer</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="open" viewBox="0 0 24 24">
+        <path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6" />
+      </symbol>
+      <symbol id="save" viewBox="0 0 24 24">
+        <path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </symbol>
+      <symbol id="file" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <circle cx="9" cy="9" r="1.5" />
+        <path d="m3 17 4-4 4 4 6-7 4 5" />
+      </symbol>
+      <symbol id="eye" viewBox="0 0 24 24">
+        <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="reset" viewBox="0 0 24 24">
+        <path d="M4 5v6h6M4 11a8 8 0 1 1 2 7" />
+      </symbol>
+      <symbol id="size" viewBox="0 0 24 24">
+        <path d="M4 4h16v16H4zM4 10h10v10" />
+      </symbol>
+      <symbol id="grid" viewBox="0 0 24 24">
+        <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+      </symbol>
+      <symbol id="sat" viewBox="0 0 24 24">
+        <path d="M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12Z" />
+        <path d="M9 14q0 3 3 3" />
+      </symbol>
+      <symbol id="sample" viewBox="0 0 24 24">
+        <path
+          d="m12 6 6 6m-4-4 5-5a2 2 0 0 1 3 3l-5 5M13 7 4 16l-1 5 5-1 9-9"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="currentColor" d="M0 0h19v6h7v7h6v6h-6v6H13v7H0z" />
+          <path fill="white" d="M8 9h9v8H8z" />
+          <path fill="#fa5523" d="M23 0h9v9h-9z" /></svg
+        >Pixelist
+      </div>
+      <input hidden id="upload" type="file" accept="image/*" />
+      <button id="choose">
+        <svg><use href="#open" /></svg>Open image
+      </button>
+      <button id="mp4" disabled title="Download a 2.5-second loop from one pixel to full resolution and back">
+        <svg><use href="#save" /></svg><span>Download MP4</span>
+      </button>
+      <button id="download" disabled>
+        <svg><use href="#save" /></svg>Download PNG
+      </button>
+    </header>
+    <main>
+      <section class="workspace">
+        <div class="toolbar">
+          <svg><use href="#file" /></svg
+          ><strong id="filename">Loading image…</strong
+          ><span id="dimensions"></span>
+          <button id="compare" aria-pressed="false">
+            <svg><use href="#eye" /></svg><span>Original</span>
+          </button>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="preview" aria-label="Pixelated image preview"></canvas>
+          <div id="drop">Drop image here</div>
+        </div>
+      </section>
+      <section class="controls" aria-label="Pixel settings">
+        <div>
+          <label for="sizeInput"
+            ><svg><use href="#size" /></svg>Pixel size<output
+              id="sizeValue"
+            ></output
+          ></label>
+          <input id="sizeInput" type="range" min="0" max="1000" />
+        </div>
+        <div>
+          <label for="count"
+            ><svg><use href="#grid" /></svg>Pixel count<output
+              id="total"
+            ></output
+          ></label>
+          <input id="count" type="range" min="0" max="1000" />
+        </div>
+        <div>
+          <label for="saturation"
+            ><svg><use href="#sat" /></svg>Saturation<output
+              id="percent"
+            ></output
+          ></label>
+          <input id="saturation" type="range" min="0" max="1000" value="100" />
+        </div>
+        <div>
+          <div class="label" id="sampling">
+            <svg><use href="#sample" /></svg>Color sampling
+          </div>
+          <div class="switch" role="group" aria-labelledby="sampling">
+            <button id="average" aria-pressed="true">Average</button
+            ><button id="median" aria-pressed="false">Median</button>
+          </div>
+        </div>
+        <button id="restore" title="Reset settings" aria-label="Reset settings">
+          <svg><use href="#reset" /></svg>
+        </button>
+      </section>
+      <p id="message" role="status"></p>
+    </main>
+    <script src="pixels.js"></script>
+    <script src="vendor/mp4-muxer.js"></script>
+    <script src="animation.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
