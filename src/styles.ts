@@ -1,11 +1,12 @@
 import * as stylex from "@stylexjs/stylex";
 
-const tablet = "@media (max-width: 1050px)";
+const tablet =
+  "@media (max-width: 1050px) and (min-height: 501px), (max-width: 749px)";
 const stacked = "@media (max-width: 920px)";
-const phone = "@media (max-width: 640px)";
+const phone = "@media (max-width: 640px), (max-height: 500px)";
 const small = "@media (max-width: 520px)";
 const tiny = "@media (max-width: 360px)";
-const line = "#deded9";
+const line = "rgb(0 0 0 / 10%)";
 const ink = "#21211f";
 const orange = "#f45321";
 const thumb = {
@@ -19,13 +20,22 @@ const thumb = {
 } as const;
 
 export const s = stylex.create({
-  page: {
-    backgroundColor: "#f7f7f4",
+  main: {
     color: ink,
     fontFamily:
       '-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif',
     fontSize: 14,
-    minHeight: "100svh",
+    minHeight: "100dvh",
+    display: "flex",
+    flexDirection: "column",
+    backgroundColor: "#f2f2ee",
+    backgroundImage: "radial-gradient(#d9d9d3 0.85px, transparent 1px)",
+    backgroundPosition: "center",
+    backgroundSize: "14px 14px",
+    paddingBottom: {
+      default: "max(22px, env(safe-area-inset-bottom))",
+      [phone]: "max(10px, env(safe-area-inset-bottom))",
+    },
   },
   row: { display: "flex", alignItems: "center" },
   icon: {
@@ -38,8 +48,7 @@ export const s = stylex.create({
     fill: "none",
     flexShrink: 0,
   },
-  actionIcon: { display: { default: "block", [phone]: "none" } },
-  labelIcon: { display: { default: "block", [phone]: "none" } },
+  optionalIcon: { display: { default: "block", [phone]: "none" } },
   button: {
     fontFamily: "inherit",
     fontSize: { default: "inherit", [phone]: 12 },
@@ -49,16 +58,16 @@ export const s = stylex.create({
     color: "inherit",
     cursor: { default: "pointer", ":disabled": "progress" },
     opacity: { default: 1, ":disabled": 0.55 },
-    backgroundColor: { default: "white", ":hover": "#efefeb" },
+    backgroundColor: { default: "#ffffff85", ":hover": "#ffffffde" },
     borderWidth: 1,
     borderStyle: "solid",
-    borderColor: "#d6d6d2",
-    borderRadius: 9,
+    borderColor: "rgb(20 20 20 / 13%)",
+    borderRadius: 999,
     height: { default: 42, [phone]: 36 },
     paddingBlock: 0,
     paddingInline: 17,
     whiteSpace: "nowrap",
-    boxShadow: "0 1px 2px #00000008",
+    boxShadow: "inset 0 1px 0 #ffffff66, 0 1px 2px #0000000a",
   },
   action: {
     height: { default: 34, [small]: 42 },
@@ -71,30 +80,25 @@ export const s = stylex.create({
     color: "white",
     borderColor: ink,
   },
-  main: {
-    width: "92%",
-    maxWidth: 1700,
+  dock: {
+    width: { default: "calc(100% - 48px)", [phone]: "calc(100% - 20px)" },
+    maxWidth: 1160,
     marginInline: "auto",
-    paddingBlock: { default: 32, [tablet]: 20, [phone]: 14 },
-    minHeight: "100svh",
-    display: "flex",
-    flexDirection: "column",
-    gap: { default: 22, [tablet]: 16, [phone]: 12 },
-  },
-  panel: {
-    backgroundColor: "white",
+    paddingInline: { default: 22, [phone]: 12 },
     borderWidth: 1,
     borderStyle: "solid",
-    borderColor: line,
-    borderRadius: 16,
-    boxShadow: "0 2px 4px #22222005",
-    overflow: "hidden",
+    borderColor: "rgb(20 20 20 / 13%)",
+    borderRadius: 26,
+    boxShadow:
+      "inset 0 1px 0 #ffffff8c, inset 0 -1px 0 #0000000f, 0 12px 36px -8px #00000029, 0 2px 8px #0000000f",
+    backgroundColor: "rgb(245 245 245 / 58%)",
+    backgroundImage:
+      "linear-gradient(180deg,#ffffff47,transparent 52%,#ffffff14)",
+    backdropFilter: "blur(8px) saturate(1.4)",
   },
-  workspace: { flexGrow: 1, display: "flex", flexDirection: "column" },
   toolbar: {
     flexDirection: { default: "row", [stacked]: "column" },
     paddingBlock: { default: 14, [stacked]: 10 },
-    paddingInline: { default: 20, [phone]: 10 },
     gap: { default: 10, [phone]: 6 },
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
@@ -111,7 +115,10 @@ export const s = stylex.create({
     gap: { default: 10, [phone]: 5 },
     display: { default: "flex", [stacked]: "grid" },
     width: { default: "auto", [stacked]: "100%" },
-    gridTemplateColumns: { default: "auto auto 1fr 1fr", [small]: "repeat(4, 1fr)" },
+    gridTemplateColumns: {
+      default: "auto auto 1fr 1fr",
+      [small]: "repeat(4, 1fr)",
+    },
   },
   filename: {
     fontWeight: 550,
@@ -137,11 +144,7 @@ export const s = stylex.create({
   stage: {
     position: "relative",
     flexGrow: 1,
-    minHeight: { default: 300, [phone]: 215 },
-    backgroundColor: "#f2f2ee",
-    backgroundImage: "radial-gradient(#d9d9d3 0.85px, transparent 1px)",
-    backgroundPosition: "center",
-    backgroundSize: "14px 14px",
+    minHeight: "min(160px, 30dvh)",
   },
   media: {
     position: "absolute",
@@ -151,7 +154,7 @@ export const s = stylex.create({
     maxHeight: "90%",
     objectFit: "contain",
     imageRendering: "pixelated",
-    boxShadow: "0 3px 12px #24211a1a",
+    boxShadow: "0 12px 32px -8px #24211a33, 0 2px 6px #24211a14",
   },
   drop: {
     position: "absolute",
@@ -169,9 +172,8 @@ export const s = stylex.create({
     display: { default: "flex", [tablet]: "grid" },
     gridTemplateColumns: "repeat(2,minmax(0,1fr))",
     columnGap: { default: "2.3%", [tablet]: 32, [phone]: 18 },
-    rowGap: { default: 0, [tablet]: 18, [phone]: 14 },
-    paddingBlock: { default: 27, [phone]: 16 },
-    paddingInline: { default: 28, [phone]: 16 },
+    rowGap: { default: 0, [tablet]: 12, [phone]: 8 },
+    paddingBlock: { default: 16, [phone]: 10 },
     fontSize: { default: 14, [phone]: 13 },
   },
   group: { flexBasis: 0, flexGrow: 1, minWidth: 0 },
@@ -180,7 +182,7 @@ export const s = stylex.create({
     paddingLeft: { default: "2.3%", [tablet]: 0 },
     borderLeftWidth: { default: 1, [tablet]: 0 },
     borderLeftStyle: "solid",
-    borderLeftColor: "#e8e8e4",
+    borderLeftColor: line,
   },
   label: {
     gap: { default: 8, [phone]: 2 },
@@ -190,7 +192,7 @@ export const s = stylex.create({
   },
   output: {
     marginLeft: "auto",
-    backgroundColor: "#f3f3ef",
+    backgroundColor: "#ffffff80",
     borderRadius: 6,
     paddingBlock: { default: 5, [phone]: 4 },
     paddingInline: { default: 8, [phone]: 4 },
@@ -202,12 +204,12 @@ export const s = stylex.create({
     display: "block",
     marginInline: 0,
     marginBottom: 0,
-    marginTop: { default: 16, [phone]: 8 },
+    marginTop: { default: 10, [phone]: 4 },
     width: "100%",
     height: 28,
     backgroundColor: "transparent",
     backgroundImage:
-      "linear-gradient(to right,#f45321 var(--fill),#e6e6e1 var(--fill))",
+      "linear-gradient(to right,#f45321 var(--fill),rgb(0 0 0 / 10%) var(--fill))",
     backgroundPosition: "center",
     backgroundSize: "100% 5px",
     backgroundRepeat: "no-repeat",
@@ -216,8 +218,8 @@ export const s = stylex.create({
     "::-moz-range-thumb": thumb,
   },
   toggle: {
-    backgroundColor: "#efefeb",
-    borderRadius: 9,
+    backgroundColor: "#0000000f",
+    borderRadius: 999,
     padding: 3,
     marginTop: 8,
   },
@@ -226,7 +228,7 @@ export const s = stylex.create({
     backgroundColor: "transparent",
     boxShadow: "none",
     color: "#696964",
-    borderRadius: 7,
+    borderRadius: 999,
     flexGrow: 1,
     flexBasis: 0,
     height: 30,
@@ -241,6 +243,7 @@ export const s = stylex.create({
   message: {
     margin: 0,
     color: "#a52e06",
+    paddingBottom: 12,
     display: { default: "block", ":empty": "none" },
   },
 });

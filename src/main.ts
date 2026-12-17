@@ -87,15 +87,9 @@ const App = Html.component({
     const { cols, rows, long, count } = grid(m, m.playingAxis || m.axis);
     const slider =
       long === 1 ? 0 : Math.round((1000 * Math.log(count)) / Math.log(long));
-    const icon = (id: string, kind?: "action" | "label") =>
+    const icon = (id: string, optional = true) =>
       h.svg
-        .class(
-          stylex.props(
-            s.icon,
-            kind === "action" && s.actionIcon,
-            kind === "label" && s.labelIcon,
-          ).className,
-        )
+        .class(stylex.props(s.icon, optional && s.optionalIcon).className)
         .attr("aria-hidden", "true")
         .children(h.use.attr("href", "/icons.svg#" + id));
     function range(
@@ -145,7 +139,7 @@ const App = Html.component({
             .class(stylex.props(s.row, s.label).className)
             .attr("for", id)
             .children(
-              icon(glyph, "label"),
+              icon(glyph),
               title,
               h.output
                 .id(output)
@@ -157,12 +151,30 @@ const App = Html.component({
         );
     }
     const encoding = m.progress >= 0;
-    return h.div.class(stylex.props(s.page).className).children(
-      h.main.class(stylex.props(s.main).className).children(
-        h.section.class(stylex.props(s.panel, s.workspace).className).children(
+    return h.main.class(stylex.props(s.main).className).children(
+      h.div
+        .id("stage")
+        .class(stylex.props(s.stage).className)
+        .children(
+          h.canvas
+            .id("preview")
+            .class(stylex.props(s.media).className)
+            .attr("aria-label", "Pixelated image preview"),
+          h.video.class(stylex.props(s.media).className).attr("hidden", ""),
+          m.drag
+            ? h.div
+                .id("drop")
+                .class(stylex.props(s.drop).className)
+                .children("Drop image here")
+            : null,
+        ),
+      h.div
+        .id("dock")
+        .class(stylex.props(s.dock).className)
+        .children(
           h.div.class(stylex.props(s.row, s.toolbar).className).children(
             h.div.class(stylex.props(s.row, s.fileInfo).className).children(
-              icon("file"),
+              icon("file", false),
               h.strong
                 .id("filename")
                 .class(stylex.props(s.filename).className)
@@ -181,7 +193,7 @@ const App = Html.component({
                 )
                 .attr("aria-pressed", m.original ? "true" : "false")
                 .on("click", Msg.Compare())
-                .children(icon("eye", "action"), "Original"),
+                .children(icon("eye"), "Original"),
               h.input
                 .id("upload")
                 .attrs({ hidden: "", type: "file", accept: "image/*" }),
@@ -189,7 +201,7 @@ const App = Html.component({
                 .id("choose")
                 .class(stylex.props(s.row, s.button, s.action).className)
                 .on("click", Msg.Choose())
-                .children(icon("open", "action"), "Open image"),
+                .children(icon("open"), "Open image"),
               h.button
                 .id("mp4")
                 .class(stylex.props(s.row, s.button, s.action).className)
@@ -200,7 +212,7 @@ const App = Html.component({
                 })
                 .on("click", Msg.Video())
                 .children(
-                  icon("save", "action"),
+                  icon("save"),
                   encoding
                     ? m.progress
                       ? "Generating " + m.progress + "%"
@@ -209,93 +221,78 @@ const App = Html.component({
                 ),
               h.button
                 .id("download")
-                .class(stylex.props(s.row, s.button, s.action, s.dark).className)
+                .class(
+                  stylex.props(s.row, s.button, s.action, s.dark).className,
+                )
                 .attr("disabled", m.ready ? undefined : "")
                 .on("click", Msg.Png())
-                .children(icon("save", "action"), "Download PNG"),
+                .children(icon("save"), "Download PNG"),
             ),
           ),
-          h.div
-            .id("stage")
-            .class(stylex.props(s.stage).className)
+          h.section
+            .class(stylex.props(s.row, s.controls).className)
+            .attr("aria-label", "Pixel settings")
             .children(
-              h.canvas
-                .id("preview")
-                .class(stylex.props(s.media).className)
-                .attr("aria-label", "Pixelated image preview"),
-              h.video.class(stylex.props(s.media).className).attr("hidden", ""),
-              m.drag
-                ? h.div
-                    .id("drop")
-                    .class(stylex.props(s.drop).className)
-                    .children("Drop image here")
-                : null,
-            ),
-        ),
-        h.section
-          .class(stylex.props(s.row, s.panel, s.controls).className)
-          .attr("aria-label", "Pixel settings")
-          .children(
-            range(
-              "sizeInput",
-              "size",
-              "Pixel size",
-              1000 - slider,
-              "sizeValue",
-              Number((long / count).toFixed(1)) + " px",
-            ),
-            range(
-              "count",
-              "grid",
-              "Pixel count",
-              slider,
-              "total",
-              (cols * rows).toLocaleString("en-US"),
-            ),
-            range(
-              "saturation",
-              "sat",
-              "Saturation",
-              m.saturation,
-              "percent",
-              m.saturation + "%",
-            ),
-            h.div.class(stylex.props(s.group, s.divided).className).children(
-              h.div
-                .id("sampling")
-                .class(stylex.props(s.row, s.label).className)
-                .children(icon("sample", "label"), "Color sampling"),
-              h.div
-                .class(stylex.props(s.row, s.toggle).className)
-                .attrs({ role: "group", "aria-labelledby": "sampling" })
-                .children(
-                  ...(["average", "median"] as const).map((method) =>
-                    h.button
-                      .id(method)
-                      .class(
-                        stylex.props(
-                          s.row,
-                          s.button,
-                          s.option,
-                          m.method === method && s.selected,
-                        ).className,
-                      )
-                      .attr(
-                        "aria-pressed",
-                        m.method === method ? "true" : "false",
-                      )
-                      .on("click", Msg.Sample({ method }))
-                      .children(method === "average" ? "Average" : "Median"),
+              range(
+                "sizeInput",
+                "size",
+                "Pixel size",
+                1000 - slider,
+                "sizeValue",
+                Number((long / count).toFixed(1)) + " px",
+              ),
+              range(
+                "count",
+                "grid",
+                "Pixel count",
+                slider,
+                "total",
+                (cols * rows).toLocaleString("en-US"),
+              ),
+              range(
+                "saturation",
+                "sat",
+                "Saturation",
+                m.saturation,
+                "percent",
+                m.saturation + "%",
+              ),
+              h.div.class(stylex.props(s.group, s.divided).className).children(
+                h.div
+                  .id("sampling")
+                  .class(stylex.props(s.row, s.label).className)
+                  .children(icon("sample"), "Color sampling"),
+                h.div
+                  .class(stylex.props(s.row, s.toggle).className)
+                  .attrs({ role: "group", "aria-labelledby": "sampling" })
+                  .children(
+                    ...(["average", "median"] as const).map((method) =>
+                      h.button
+                        .id(method)
+                        .class(
+                          stylex.props(
+                            s.row,
+                            s.button,
+                            s.option,
+                            m.method === method && s.selected,
+                          ).className,
+                        )
+                        .attr(
+                          "aria-pressed",
+                          m.method === method ? "true" : "false",
+                        )
+                        .on("click", Msg.Sample({ method }))
+                        .children(method === "average" ? "Average" : "Median"),
+                    ),
                   ),
-                ),
+              ),
             ),
-          ),
-        h.p
-          .id("message")
-          .class(stylex.props(s.message).className)
-          .attr("role", "status")
-          .children(m.error),
-      ),
+          h.p
+            .id("message")
+            .class(stylex.props(s.message).className)
+            .attr("role", "status")
+            .children(m.error),
+        ),
     );
   },
 });

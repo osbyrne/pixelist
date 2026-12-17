@@ -1,3 +1,4 @@
+import { attachGlass } from "./liquid-glass";
 import { Effect, Queue, Stream } from "effect";
 import { Subscription } from "effect/ui";
 import { Msg, grid, type Message, type State } from "./model";
@@ -46,6 +47,7 @@ function connect(send: (m: Message) => void) {
   }
   const observer = new ResizeObserver(fit);
   observer.observe(stage);
+  attachGlass(document.getElementById("dock")!, signal);
   function stop() {
     cancelAnimationFrame(frame);
     video.pause();
