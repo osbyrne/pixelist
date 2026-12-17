@@ -4,7 +4,19 @@
 
 The Effect UI component in `src/main.ts` owns the settings and sends commands to the browser editor. A scoped subscription handles canvas rendering, file input, drag and drop, paste and worker messages.
 
-Use `bun test` for sampling and animation tests. Run `bun install --frozen-lockfile` and `bun run dev` to serve the app at http://localhost:5173.
+## Development
+
+From the repository root, enter the Nix shell with flakes enabled. Keep the shell open while working so Vite uses the project's Node.js instead of the one on your system.
+
+```sh
+nix develop
+bun install --frozen-lockfile
+bun run dev
+```
+
+Open http://localhost:5173. Run `bun test` for sampling and animation tests and `bun run build` to type-check and build. For a single command from outside the shell, use `nix develop --command bun run dev`.
+
+Local development and GitHub Actions use the same `flake.lock` to pin Node.js, Bun and the GitHub CLI. Run `nix flake update nixpkgs` to update those tools together. JavaScript packages are pinned separately in `bun.lock`.
 
 ## Deployment
 
