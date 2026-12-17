@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
 const tablet = "@media (max-width: 1050px)";
-const narrow = "@media (max-width: 720px)";
+const stacked = "@media (max-width: 920px)";
 const phone = "@media (max-width: 640px)";
 const small = "@media (max-width: 520px)";
 const tiny = "@media (max-width: 360px)";
@@ -28,29 +28,6 @@ export const s = stylex.create({
     minHeight: "100svh",
   },
   row: { display: "flex", alignItems: "center" },
-  header: {
-    height: { default: 80, [phone]: 64, [small]: 104 },
-    paddingInline: "4%",
-    paddingBlock: { default: 0, [small]: 10 },
-    gap: { default: 12, [phone]: 6 },
-    backgroundColor: "white",
-    borderBottomWidth: 1,
-    borderBottomStyle: "solid",
-    borderBottomColor: line,
-    display: { default: "flex", [small]: "grid" },
-    gridTemplateColumns: "auto auto",
-  },
-  brand: {
-    fontSize: { default: 27, [phone]: 21, [tiny]: 18 },
-    fontWeight: 750,
-    letterSpacing: "-1.35px",
-    gap: { default: 10, [phone]: 5 },
-    marginRight: "auto",
-  },
-  logo: {
-    height: { default: 32, [phone]: 23 },
-    width: { default: 32, [phone]: 23 },
-  },
   icon: {
     width: 18,
     height: 18,
@@ -61,7 +38,7 @@ export const s = stylex.create({
     fill: "none",
     flexShrink: 0,
   },
-  headerIcon: { display: { default: "block", [narrow]: "none" } },
+  actionIcon: { display: { default: "block", [phone]: "none" } },
   labelIcon: { display: { default: "block", [phone]: "none" } },
   button: {
     fontFamily: "inherit",
@@ -84,8 +61,10 @@ export const s = stylex.create({
     boxShadow: "0 1px 2px #00000008",
   },
   action: {
-    paddingInline: { default: 17, [narrow]: 8, [tiny]: 6 },
-    fontSize: { default: "inherit", [phone]: 12, [tiny]: 11 },
+    height: { default: 34, [small]: 42 },
+    fontSize: { default: 13, [phone]: 12, [tiny]: 11 },
+    paddingInline: { default: 12, [phone]: 7, [small]: 3 },
+    whiteSpace: { default: "nowrap", [small]: "normal" },
   },
   dark: {
     backgroundColor: { default: ink, ":hover": "#393936" },
@@ -97,11 +76,7 @@ export const s = stylex.create({
     maxWidth: 1700,
     marginInline: "auto",
     paddingBlock: { default: 32, [tablet]: 20, [phone]: 14 },
-    minHeight: {
-      default: "calc(100svh - 80px)",
-      [phone]: "calc(100svh - 64px)",
-      [small]: "calc(100svh - 104px)",
-    },
+    minHeight: "100svh",
     display: "flex",
     flexDirection: "column",
     gap: { default: 22, [tablet]: 16, [phone]: 12 },
@@ -117,13 +92,26 @@ export const s = stylex.create({
   },
   workspace: { flexGrow: 1, display: "flex", flexDirection: "column" },
   toolbar: {
-    height: { default: 62, [phone]: 50 },
+    flexDirection: { default: "row", [stacked]: "column" },
+    paddingBlock: { default: 14, [stacked]: 10 },
     paddingInline: { default: 20, [phone]: 10 },
     gap: { default: 10, [phone]: 6 },
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
     borderBottomColor: line,
     fontSize: { default: 14, [phone]: 12 },
+  },
+  fileInfo: {
+    minWidth: 0,
+    width: { default: "auto", [stacked]: "100%" },
+    gap: { default: 10, [phone]: 6 },
+  },
+  actions: {
+    marginLeft: "auto",
+    gap: { default: 10, [phone]: 5 },
+    display: { default: "flex", [stacked]: "grid" },
+    width: { default: "auto", [stacked]: "100%" },
+    gridTemplateColumns: { default: "auto auto 1fr 1fr", [small]: "repeat(4, 1fr)" },
   },
   filename: {
     fontWeight: 550,
@@ -145,13 +133,6 @@ export const s = stylex.create({
     marginLeft: { default: 4, [phone]: 0 },
     fontSize: { default: 13, [phone]: 10 },
     display: { default: "block", [tiny]: "none" },
-  },
-  compare: {
-    marginLeft: "auto",
-    height: { default: 34, [phone]: 30 },
-    fontSize: { default: 13, [phone]: 12 },
-    paddingInline: { default: 12, [phone]: 7 },
-    gap: { default: 9, [phone]: 4 },
   },
   stage: {
     position: "relative",

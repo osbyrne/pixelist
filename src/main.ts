@@ -88,12 +88,12 @@ const App = Html.component({
     const { cols, rows, long, count } = grid(m, m.playingAxis || m.axis);
     const slider =
       long === 1 ? 0 : Math.round((1000 * Math.log(count)) / Math.log(long));
-    const icon = (id: string, kind?: "header" | "label") =>
+    const icon = (id: string, kind?: "action" | "label") =>
       h.svg
         .class(
           stylex.props(
             s.icon,
-            kind === "header" && s.headerIcon,
+            kind === "action" && s.actionIcon,
             kind === "label" && s.labelIcon,
           ).className,
         )
@@ -159,74 +159,62 @@ const App = Html.component({
     }
     const encoding = m.progress >= 0;
     return h.div.class(stylex.props(s.page).className).children(
-      h.header.class(stylex.props(s.row, s.header).className).children(
-        h.div.class(stylex.props(s.row, s.brand).className).children(
-          h.svg
-            .class(stylex.props(s.logo).className)
-            .attrs({ viewBox: "0 0 32 32", "aria-hidden": "true" })
-            .children(
-              h.path.attrs({
-                fill: "currentColor",
-                d: "M0 0h19v6h7v7h6v6h-6v6H13v7H0z",
-              }),
-              h.path.attrs({ fill: "white", d: "M8 9h9v8H8z" }),
-              h.path.attrs({ fill: "#fa5523", d: "M23 0h9v9h-9z" }),
-            ),
-          "Pixelist",
-        ),
-        h.input
-          .id("upload")
-          .attrs({ hidden: "", type: "file", accept: "image/*" }),
-        h.button
-          .id("choose")
-          .class(stylex.props(s.row, s.button, s.action).className)
-          .on("click", Msg.Choose())
-          .children(icon("open", "header"), "Open image"),
-        h.button
-          .id("mp4")
-          .class(stylex.props(s.row, s.button, s.action).className)
-          .attrs({
-            disabled: !m.width || encoding ? "" : undefined,
-            title:
-              "Download a 2.5-second loop from one pixel to full resolution and back",
-          })
-          .on("click", Msg.Video())
-          .children(
-            icon("save", "header"),
-            encoding
-              ? m.progress
-                ? "Generating " + m.progress + "%"
-                : "Generating…"
-              : "Download MP4",
-          ),
-        h.button
-          .id("download")
-          .class(stylex.props(s.row, s.button, s.action, s.dark).className)
-          .attr("disabled", m.ready ? undefined : "")
-          .on("click", Msg.Png())
-          .children(icon("save", "header"), "Download PNG"),
-      ),
       h.main.class(stylex.props(s.main).className).children(
         h.section.class(stylex.props(s.panel, s.workspace).className).children(
           h.div.class(stylex.props(s.row, s.toolbar).className).children(
-            icon("file"),
-            h.strong
-              .id("filename")
-              .class(stylex.props(s.filename).className)
-              .children(m.name),
-            h.span
-              .id("dimensions")
-              .class(stylex.props(s.mono, s.dimensions).className)
-              .children(m.width ? m.width + " × " + m.height : ""),
-            h.button
-              .id("compare")
-              .class(
-                stylex.props(s.row, s.button, s.compare, m.original && s.dark)
-                  .className,
-              )
-              .attr("aria-pressed", m.original ? "true" : "false")
-              .on("click", Msg.Compare())
-              .children(icon("eye"), "Original"),
+            h.div.class(stylex.props(s.row, s.fileInfo).className).children(
+              icon("file"),
+              h.strong
+                .id("filename")
+                .class(stylex.props(s.filename).className)
+                .children(m.name),
+              h.span
+                .id("dimensions")
+                .class(stylex.props(s.mono, s.dimensions).className)
+                .children(m.width ? m.width + " × " + m.height : ""),
+            ),
+            h.div.class(stylex.props(s.row, s.actions).className).children(
+              h.button
+                .id("compare")
+                .class(
+                  stylex.props(s.row, s.button, s.action, m.original && s.dark)
+                    .className,
+                )
+                .attr("aria-pressed", m.original ? "true" : "false")
+                .on("click", Msg.Compare())
+                .children(icon("eye", "action"), "Original"),
+              h.input
+                .id("upload")
+                .attrs({ hidden: "", type: "file", accept: "image/*" }),
+              h.button
+                .id("choose")
+                .class(stylex.props(s.row, s.button, s.action).className)
+                .on("click", Msg.Choose())
+                .children(icon("open", "action"), "Open image"),
+              h.button
+                .id("mp4")
+                .class(stylex.props(s.row, s.button, s.action).className)
+                .attrs({
+                  disabled: !m.width || encoding ? "" : undefined,
+                  title:
+                    "Download a 2.5-second loop from one pixel to full resolution and back",
+                })
+                .on("click", Msg.Video())
+                .children(
+                  icon("save", "action"),
+                  encoding
+                    ? m.progress
+                      ? "Generating " + m.progress + "%"
+                      : "Generating…"
+                    : "Download MP4",
+                ),
+              h.button
+                .id("download")
+                .class(stylex.props(s.row, s.button, s.action, s.dark).className)
+                .attr("disabled", m.ready ? undefined : "")
+                .on("click", Msg.Png())
+                .children(icon("save", "action"), "Download PNG"),
+            ),
           ),
           h.div
             .id("stage")
