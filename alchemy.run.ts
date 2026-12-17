@@ -4,7 +4,10 @@ import * as Effect from "effect/Effect";
 
 export default Alchemy.Stack(
   "pixelist",
-  { providers: Cloudflare.providers(), state: Cloudflare.state() },
+  {
+    providers: Cloudflare.providers(),
+    state: process.env.GITHUB_ACTIONS ? Alchemy.localState() : Cloudflare.state(),
+  },
   Effect.gen(function* () {
     const site = yield* Cloudflare.Worker("Site", {
       name: "pixelist",
