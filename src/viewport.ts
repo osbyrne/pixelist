@@ -3,6 +3,7 @@ export function attachViewport(
   canvas: HTMLCanvasElement,
   video: HTMLVideoElement,
   signal: AbortSignal,
+  onChange: () => void,
 ) {
   const pointers = new Map<number, PointerEvent>();
   let x = 0,
@@ -19,6 +20,7 @@ export function attachViewport(
     y = Math.max(-limitY, Math.min(limitY, y));
     const transform = `translate(${x}px, ${y}px) scale(${zoom})`;
     canvas.style.transform = video.style.transform = transform;
+    onChange();
   }
 
   function fit() {

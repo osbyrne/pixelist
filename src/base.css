@@ -4,3 +4,15 @@
 body {
   margin: 0;
 }
+#dock {
+  --ink: black;
+  --surface: white;
+  color: var(--ink);
+}
+#dock [data-dark] {
+  --ink: white;
+  --surface: black;
+}
+#file-info > svg {
+  color: var(--ink);
+}

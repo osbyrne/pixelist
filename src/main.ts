@@ -139,8 +139,9 @@ const App = Html.component({
             .class(stylex.props(s.row, s.label).className)
             .attr("for", id)
             .children(
-              icon(glyph),
-              title,
+              h.span
+                .class(stylex.props(s.row, s.caption).className)
+                .children(icon(glyph), title),
               h.output
                 .id(output)
                 .class(stylex.props(s.mono, s.output).className)
@@ -173,23 +174,30 @@ const App = Html.component({
         .class(stylex.props(s.dock).className)
         .children(
           h.div.class(stylex.props(s.row, s.toolbar).className).children(
-            h.div.class(stylex.props(s.row, s.fileInfo).className).children(
-              icon("file", false),
-              h.strong
-                .id("filename")
-                .class(stylex.props(s.filename).className)
-                .children(m.name),
-              h.span
-                .id("dimensions")
-                .class(stylex.props(s.mono, s.dimensions).className)
-                .children(m.width ? m.width + " × " + m.height : ""),
-            ),
+            h.div
+              .id("file-info")
+              .class(stylex.props(s.row, s.fileInfo).className)
+              .children(
+                icon("file", false),
+                h.strong
+                  .id("filename")
+                  .class(stylex.props(s.filename).className)
+                  .children(m.name),
+                h.span
+                  .id("dimensions")
+                  .class(stylex.props(s.mono, s.dimensions).className)
+                  .children(m.width ? m.width + " × " + m.height : ""),
+              ),
             h.div.class(stylex.props(s.row, s.actions).className).children(
               h.button
                 .id("compare")
                 .class(
-                  stylex.props(s.row, s.button, s.action, m.original && s.dark)
-                    .className,
+                  stylex.props(
+                    s.row,
+                    s.button,
+                    s.action,
+                    m.original && s.primary,
+                  ).className,
                 )
                 .attr("aria-pressed", m.original ? "true" : "false")
                 .on("click", Msg.Compare())
@@ -222,7 +230,7 @@ const App = Html.component({
               h.button
                 .id("download")
                 .class(
-                  stylex.props(s.row, s.button, s.action, s.dark).className,
+                  stylex.props(s.row, s.button, s.action, s.primary).className,
                 )
                 .attr("disabled", m.ready ? undefined : "")
                 .on("click", Msg.Png())
@@ -260,7 +268,7 @@ const App = Html.component({
               h.div.class(stylex.props(s.group, s.divided).className).children(
                 h.div
                   .id("sampling")
-                  .class(stylex.props(s.row, s.label).className)
+                  .class(stylex.props(s.row, s.label, s.caption).className)
                   .children(icon("sample"), "Color sampling"),
                 h.div
                   .class(stylex.props(s.row, s.toggle).className)

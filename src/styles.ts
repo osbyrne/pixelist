@@ -15,7 +15,7 @@ const thumb = {
   height: 17,
   borderWidth: 0,
   borderRadius: "50%",
-  backgroundColor: orange,
+  backgroundColor: "var(--ink)",
   boxShadow: "0 1px 3px #0002",
 } as const;
 
@@ -56,10 +56,13 @@ export const s = stylex.create({
     fontWeight: 550,
     justifyContent: "center",
     gap: { default: 9, [phone]: 5 },
-    color: "inherit",
+    color: "var(--ink)",
     cursor: { default: "pointer", ":disabled": "progress" },
     opacity: { default: 1, ":disabled": 0.55 },
-    backgroundColor: { default: "#ffffff85", ":hover": "#ffffffde" },
+    backgroundColor: {
+      default: "color-mix(in srgb, var(--surface) 52%, transparent)",
+      ":hover": "var(--surface)",
+    },
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: "rgb(20 20 20 / 13%)",
@@ -76,10 +79,10 @@ export const s = stylex.create({
     paddingInline: { default: 12, [phone]: 7, [small]: 3 },
     whiteSpace: { default: "nowrap", [small]: "normal" },
   },
-  dark: {
-    backgroundColor: { default: ink, ":hover": "#393936" },
-    color: "white",
-    borderColor: ink,
+  primary: {
+    backgroundColor: { default: "var(--ink)", ":hover": "var(--ink)" },
+    color: "var(--surface)",
+    borderColor: "var(--ink)",
   },
   dock: {
     zIndex: 1,
@@ -121,6 +124,7 @@ export const s = stylex.create({
     },
   },
   filename: {
+    color: "var(--ink)",
     fontWeight: 550,
     whiteSpace: "nowrap",
     overflow: "hidden",
@@ -132,7 +136,7 @@ export const s = stylex.create({
     whiteSpace: "nowrap",
   },
   dimensions: {
-    color: "#757570",
+    color: "var(--ink)",
     borderLeftWidth: 1,
     borderLeftStyle: "solid",
     borderLeftColor: line,
@@ -193,9 +197,15 @@ export const s = stylex.create({
     minHeight: 26,
     flexWrap: "wrap",
   },
+  caption: {
+    gap: { default: 8, [phone]: 2 },
+    width: "fit-content",
+    color: "var(--ink)",
+  },
   output: {
+    color: "var(--ink)",
     marginLeft: "auto",
-    backgroundColor: "#ffffff80",
+    backgroundColor: "color-mix(in srgb, var(--surface) 50%, transparent)",
     borderRadius: 6,
     paddingBlock: { default: 5, [phone]: 4 },
     paddingInline: { default: 8, [phone]: 4 },
@@ -203,6 +213,7 @@ export const s = stylex.create({
     fontSize: { default: 13, [phone]: 11 },
   },
   range: {
+    color: "var(--ink)",
     appearance: "none",
     display: "block",
     marginInline: 0,
@@ -212,7 +223,7 @@ export const s = stylex.create({
     height: 28,
     backgroundColor: "transparent",
     backgroundImage:
-      "linear-gradient(to right,#f45321 var(--fill),rgb(0 0 0 / 10%) var(--fill))",
+      "linear-gradient(to right,currentColor var(--fill),color-mix(in srgb, currentColor 24%, transparent) var(--fill))",
     backgroundPosition: "center",
     backgroundSize: "100% 5px",
     backgroundRepeat: "no-repeat",
@@ -230,7 +241,7 @@ export const s = stylex.create({
     borderWidth: 0,
     backgroundColor: "transparent",
     boxShadow: "none",
-    color: "#696964",
+    color: "var(--ink)",
     borderRadius: 999,
     flexGrow: 1,
     flexBasis: 0,
@@ -239,13 +250,14 @@ export const s = stylex.create({
     paddingInline: 6,
   },
   selected: {
-    backgroundColor: "white",
-    color: ink,
-    boxShadow: "0 1px 4px #0002",
+    backgroundColor: "var(--surface)",
+    color: "var(--ink)",
+    boxShadow:
+      "inset 0 0 0 1px color-mix(in srgb, currentColor 25%, transparent), 0 1px 4px #0002",
   },
   message: {
     margin: 0,
-    color: "#a52e06",
+    color: "var(--ink)",
     paddingBottom: 12,
     display: { default: "block", ":empty": "none" },
   },

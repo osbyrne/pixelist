@@ -1,3 +1,4 @@
+import { attachContrast } from "./contrast";
 import { attachViewport } from "./viewport";
 import { attachGlass } from "./liquid-glass";
 import { Effect, Queue, Stream } from "effect";
@@ -36,13 +37,16 @@ function connect(send: (m: Message) => void) {
     frame = 0,
     original = false;
   let encoder: Worker | undefined;
-  const resetView = attachViewport(stage, canvas, video, signal);
-  attachGlass(document.getElementById("dock")!, signal);
+  const dock = document.getElementById("dock")!;
+  const updateContrast = attachContrast(dock, canvas, video, signal);
+  const resetView = attachViewport(stage, canvas, video, signal, updateContrast);
+  attachGlass(dock, signal);
   function stop() {
     cancelAnimationFrame(frame);
     video.pause();
     video.hidden = true;
     canvas.hidden = false;
+    updateContrast();
   }
   function play(url: string) {
     video.src = url;
@@ -57,6 +61,7 @@ function connect(send: (m: Message) => void) {
       canvas.hidden = true;
       video.hidden = false;
       function tick() {
+        updateContrast();
         send(
           Msg.Tick({
             axis: Math.max(
@@ -78,6 +83,7 @@ function connect(send: (m: Message) => void) {
   function draw() {
     const pixels = original ? source : rendered;
     if (pixels) ctx.putImageData(pixels, 0, 0);
+    updateContrast();
   }
   function dispatch() {
     if (!pending || busy) return;
