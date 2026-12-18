@@ -8,15 +8,14 @@
     <svg aria-hidden="true" width="0" height="0" style="position:absolute">
       <filter id="glass" color-interpolation-filters="sRGB" x="-20%" y="-40%" width="140%" height="180%">
         <feImage x="0" y="0" result="map" preserveAspectRatio="none" />
-        <feDisplacementMap in="SourceGraphic" in2="map" scale="52" xChannelSelector="R" yChannelSelector="G" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="100" xChannelSelector="R" yChannelSelector="G" />
         <feColorMatrix values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="red" />
-        <feDisplacementMap in="SourceGraphic" in2="map" scale="48" xChannelSelector="R" yChannelSelector="G" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="96" xChannelSelector="R" yChannelSelector="G" />
         <feColorMatrix values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="green" />
-        <feDisplacementMap in="SourceGraphic" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="92" xChannelSelector="R" yChannelSelector="G" />
         <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="blue" />
         <feBlend in="red" in2="green" mode="screen" result="rg" />
         <feBlend in="rg" in2="blue" mode="screen" />
-        <feGaussianBlur stdDeviation="0.8" />
       </filter>
     </svg>
     <div id="app"></div>

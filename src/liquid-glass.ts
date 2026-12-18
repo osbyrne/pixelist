@@ -176,8 +176,7 @@ export function attachGlass(dock: HTMLElement, signal: AbortSignal) {
       map.setAttribute("height", String(height));
       map.setAttribute("href", url);
       dock.style.backdropFilter =
-        "url(#glass) blur(0.5px) saturate(1.85) brightness(1.02)";
-      dock.style.backgroundColor = "rgb(245 245 245 / 35%)";
+        "url(#glass) saturate(1.85) brightness(1.02)";
       if (current) URL.revokeObjectURL(current);
       current = url;
     }, 75);
