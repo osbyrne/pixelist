@@ -92,8 +92,9 @@ export const s = stylex.create({
     borderColor: "rgb(20 20 20 / 13%)",
     borderRadius: 26,
     boxShadow:
-      "inset 0 1px 0 #ffffff8c, inset 0 -1px 0 #0000000f, 0 12px 36px -8px #00000029, 0 2px 8px #0000000f",
-    backdropFilter: "saturate(1.4)",
+      "inset 0 2px 1px #ffffffcc, inset 0 -2px 1px #0000001a, inset 0 0 0 4px #ffffff30, inset 0 0 12px #ffffff66, 0 12px 36px -8px #00000029, 0 2px 8px #0000000f",
+    backgroundColor: "rgb(245 245 245 / 2%)",
+    backdropFilter: "blur(4px) saturate(1.4)",
   },
   toolbar: {
     flexDirection: { default: "row", [stacked]: "column" },

@@ -164,7 +164,7 @@ export function attachGlass(dock: HTMLElement, signal: AbortSignal) {
         width,
         height,
         radius: parseFloat(getComputedStyle(dock).borderTopLeftRadius),
-        bevelDepth: 14,
+        bevelDepth: 28,
         dpr: Math.min(devicePixelRatio, 2),
       }).catch(() => null);
       if (!url) return;
@@ -176,7 +176,7 @@ export function attachGlass(dock: HTMLElement, signal: AbortSignal) {
       map.setAttribute("height", String(height));
       map.setAttribute("href", url);
       dock.style.backdropFilter =
-        "url(#glass) saturate(1.85) brightness(1.02)";
+        "blur(4px) url(#glass) saturate(1.85) brightness(1.02)";
       if (current) URL.revokeObjectURL(current);
       current = url;
     }, 75);
