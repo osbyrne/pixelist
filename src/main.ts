@@ -307,3 +307,9 @@ const App = Html.component({
 Effect.runFork(
   Layer.launch(BrowserHost.mount(App, {}, document.getElementById("app")!)),
 );
+
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch((error) => {
+    console.warn("Offline support unavailable", error);
+  });
+}

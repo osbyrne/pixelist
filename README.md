@@ -18,6 +18,12 @@ Open http://localhost:5173. Run `bun test` for sampling and animation tests and 
 
 Local development and GitHub Actions use the same `flake.lock` to pin Node.js, Bun and the GitHub CLI. Run `nix flake update nixpkgs` to update those tools together. JavaScript packages are pinned separately in `bun.lock`.
 
+## Installation and offline use
+
+Open Pixelist online and use your browser’s install action to launch it in a standalone window. After the first successful load, the editor, sample image and export tools work offline. The service worker caches only built assets. It does not save your images or edits.
+
+To test locally, run `bun run build` followed by `bun run vite preview` in the Nix shell. The service worker runs only in production builds. Close all Pixelist tabs and windows to let a downloaded update take over.
+
 ## Deployment
 
 Pushes to main and manual runs of Deploy Pixelist publish the assets-only Cloudflare Worker defined in `alchemy.run.ts`. Vite compiles the TypeScript entry point, module workers and StyleX rules and copies static assets from `public/` into `dist/`. The workflow compares each deployed asset with the build.
